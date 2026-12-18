@@ -1,0 +1,1 @@
+# team‑earth<br>A shared space for Team Earth to coordinate conservation projects, exchange ideas and resources, track progress, and turn local action into measurable global impact. Built to support collaboration across communities, partners, and teams working toward a healthier planet.
