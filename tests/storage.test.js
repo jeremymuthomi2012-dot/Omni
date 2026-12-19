@@ -3,6 +3,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
+  MAX_BACKUP_SIZE,
   filterActions,
   normalizeAction,
   parseActionList
@@ -33,6 +34,11 @@ test("parses a valid backup and rejects malformed action data", () => {
   assert.throws(() => parseActionList("{"), /valid JSON/);
   assert.throws(() => parseActionList(JSON.stringify([{ ...validAction, dueDate: "2026-02-30" }])), /calendar dates/);
   assert.throws(() => parseActionList(JSON.stringify([validAction, validAction])), /unique id/);
+});
+
+test("rejects unsupported categories and oversized backups", () => {
+  assert.throws(() => normalizeAction({ ...validAction, category: "Unlisted" }), /category is not supported/);
+  assert.throws(() => parseActionList(" ".repeat(MAX_BACKUP_SIZE + 1)), /smaller than 1 MB/);
 });
 
 test("searches action text and applies status and category filters", () => {
