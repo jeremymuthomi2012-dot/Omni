@@ -1,0 +1,13 @@
+{
+  "name": "team-earth",
+  "version": "0.2.0",
+  "private": true,
+  "description": "A local-first conservation action tracker",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
