@@ -26,7 +26,8 @@ body {
 
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
 }
 
@@ -226,7 +227,8 @@ label {
 }
 
 input,
-textarea {
+textarea,
+select {
   width: 100%;
   padding: 11px 12px;
   border: 1px solid var(--line);
@@ -234,6 +236,14 @@ textarea {
   background: #fcfdfb;
   color: var(--ink);
   font-size: 12px;
+}
+
+select {
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%2368776d' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
 }
 
 textarea {
@@ -244,6 +254,11 @@ textarea {
 input::placeholder,
 textarea::placeholder {
   color: #a0aaa2;
+}
+
+.form-actions {
+  display: grid;
+  gap: 8px;
 }
 
 .primary-button {
@@ -267,11 +282,33 @@ textarea::placeholder {
   background: var(--green-dark);
 }
 
+.primary-button:disabled,
+.secondary-button:disabled,
+.text-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.secondary-button {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 650;
+}
+
 .app-message {
   min-height: 16px;
   margin: 12px 0 0;
-  color: #a33d32;
+  color: var(--green);
   font-size: 11px;
+}
+
+.app-message.is-error {
+  color: #a33d32;
 }
 
 .list-panel {
@@ -307,6 +344,72 @@ textarea::placeholder {
   background: white;
   color: var(--green-dark);
   box-shadow: 0 1px 3px rgb(22 43 29 / 10%);
+}
+
+.list-tools {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding-left: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fcfdfb;
+  color: #819087;
+  font-size: 17px;
+}
+
+.search-field input {
+  min-width: 0;
+  padding-left: 0;
+  border: 0;
+  background: transparent;
+  outline: 0;
+  font-size: 11px;
+}
+
+.search-field input:focus-visible {
+  outline: 0;
+}
+
+.search-field:focus-within {
+  outline: 3px solid #88b995;
+  outline-offset: 3px;
+}
+
+.category-filter-label {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.category-filter-label select {
+  width: auto;
+  min-width: 125px;
+  padding: 10px 32px 10px 10px;
+  font-size: 10px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 
 .action-list {
@@ -367,6 +470,18 @@ textarea::placeholder {
   gap: 12px;
 }
 
+.card-title-group {
+  min-width: 0;
+  flex: 1;
+}
+
+.card-tags {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+}
+
 .card-title {
   margin: 0;
   font-size: 13px;
@@ -389,9 +504,23 @@ textarea::placeholder {
   font-weight: 700;
 }
 
+.category-pill {
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #f0f3ed;
+  color: #607066;
+  font-size: 9px;
+  font-weight: 700;
+}
+
 .is-completed .status-pill {
   background: #e8f1e7;
   color: var(--green);
+}
+
+.overdue {
+  color: #a34438;
+  font-weight: 700;
 }
 
 .card-meta,
@@ -428,6 +557,36 @@ textarea::placeholder {
 .card-action.delete {
   margin-left: auto;
   color: #8d6964;
+}
+
+.backup-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f2ee;
+}
+
+.text-button {
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  color: var(--green);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.text-button:hover {
+  text-decoration: underline;
+}
+
+.backup-tools p {
+  margin: 0 0 0 auto;
+  color: #879188;
+  font-size: 9px;
+  text-align: right;
 }
 
 .card-action:hover {
@@ -487,5 +646,25 @@ footer {
   .list-heading {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .list-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .category-filter-label select {
+    width: 100%;
+  }
+
+  .backup-tools {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+
+  .backup-tools p {
+    width: 100%;
+    margin-left: 0;
+    text-align: left;
   }
 }

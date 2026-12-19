@@ -1,30 +1,41 @@
 # Team Earth
 
-Team Earth is a small, local-first tracker for conservation actions. Use it to
-record what a team plans to do, where it will happen, its goal, and the result
-once it is complete.
+Team Earth is a local-first tracker for conservation actions. Record the work,
+where it will happen, its category and target date, and what the team
+accomplished.
 
 ## Run it
 
 Open `index.html` in a modern browser. No build step, account, server, or
-third-party dependency is needed.
+runtime dependency is needed. Node.js 20+ is only required to run the tests.
 
 ## What it does
 
-- Add conservation actions with a location and goal.
-- Mark actions complete and record their outcome.
-- Filter the list and see total and completed action counts.
+- Add and edit actions with a category, location, goal, and optional target date.
+- Mark actions complete, record outcomes, or reopen them.
+- Search action text and filter by status or category.
+- Download and restore JSON backups. Restoring replaces the current list after
+  confirmation.
 - Save actions in the current browser using `localStorage`.
 
-This is an early prototype, not a hosted collaboration service. Data stays in
-the browser and is not shared or synchronized between people or devices. Avoid
-using it for sensitive information.
+This is a local-first application, not a hosted collaboration service. Data
+stays in the browser and is not shared or synchronized between people or
+devices. Download backups regularly and avoid storing sensitive information.
+
+## Checks
+
+Run the dependency-free test suite with:
+
+```sh
+npm test
+```
+
+GitHub Actions runs the tests and JavaScript syntax check for pull requests.
 
 ## Contributing
 
 Bug reports and focused improvements are welcome. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for the lightweight development and review
-process.
+[CONTRIBUTING.md](CONTRIBUTING.md) for testing and pull request guidance.
 
 ## License
 
